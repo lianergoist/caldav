@@ -25,7 +25,6 @@ $textsByLanguage = [
     'page_title'   => 'Gratis CalDAV-server til kalender, opgaver, kontakter og noter',
     'meta_description'    => 'caldav.rpix.dk er en gratis CalDAV- og CardDAV-server til kalendere, opgaver, kontakter og noter. Virker med iPhone, Android, Thunderbird, Mac og mange andre.',
     'intro'    => 'En gratis server til din kalender, dine opgaver, kontakter og noter.',
-    'key_facts'   => [['Gratis', 'kræver kun en e-mail'], ['CalDAV', 'kalendere og opgaver'], ['CardDAV', 'kontakter'], ['Noter', 'med DavNotes og WebNotes']],
 
     'uses_heading'   => 'Hvad kan du bruge det til?',
     'uses_intro'=> 'CalDAV og CardDAV er åbne standarder, som de fleste kalender- og kontaktprogrammer forstår. Dine data ligger ét sted, og alle dine enheder holder sig selv opdateret.',
@@ -76,7 +75,6 @@ $textsByLanguage = [
     'password_label'     => 'Adgangskode',
     'password_value'   => 'den, du valgte ved oprettelsen',
 
-    'davnotes_tag'  => 'Noter',
     'davnotes_heading'     => 'DavNotes og WebNotes',
     'davnotes_teaser'=> 'Gem dine noter på serveren ligesom kalender og kontakter. Brug min gratis app DavNotes på Android, eller læs og skriv dine noter i browseren med WebNotes, når du har en konto her.',
     'davnotes_read_more'  => 'Læs mere',
@@ -100,7 +98,6 @@ $textsByLanguage = [
     'page_title'   => 'Free CalDAV server for calendars, tasks, contacts and notes',
     'meta_description'    => 'caldav.rpix.dk is a free CalDAV and CardDAV server for calendars, tasks, contacts and notes. Works with iPhone, Android, Thunderbird, Mac and many more.',
     'intro'    => 'A free server for your calendar, tasks, contacts and notes.',
-    'key_facts'   => [['Free', 'just needs an email'], ['CalDAV', 'calendars and tasks'], ['CardDAV', 'contacts'], ['Notes', 'with DavNotes and WebNotes']],
 
     'uses_heading'   => 'What can you use it for?',
     'uses_intro'=> 'CalDAV and CardDAV are open standards that most calendar and contact programs understand. Your data lives in one place, and all your devices keep themselves up to date.',
@@ -151,7 +148,6 @@ $textsByLanguage = [
     'password_label'     => 'Password',
     'password_value'   => 'the one you chose when signing up',
 
-    'davnotes_tag'  => 'Notes',
     'davnotes_heading'     => 'DavNotes and WebNotes',
     'davnotes_teaser'=> 'Store your notes on the server just like calendars and contacts. Use my free app DavNotes on Android, or read and write your notes in the browser with WebNotes once you have an account here.',
     'davnotes_read_more'  => 'More',
@@ -178,7 +174,7 @@ ob_start();
 		<h1 class="masthead__title">caldav<span>.rpix.dk</span></h1>
 		<p class="masthead__lead"><?= h($text['intro']) ?></p>
 		<div class="actions">
-			<a class="btn" href="register.php"><?= h(home_t('signup')) ?> <span aria-hidden="true">&rarr;</span></a>
+			<a class="btn" href="register.php"><?= h(home_t('signup')) ?></a>
 			<span class="actions__break" aria-hidden="true"></span>
 			<a class="btn btn--ghost" href="<?= h(HOME_NOTES) ?>"><?= h(home_t('notes_button')) ?></a>
 			<a class="btn btn--ghost" href="<?= $radicaleWebHtml ?>"><?= h(home_t('radicale_button')) ?></a>
@@ -188,19 +184,12 @@ ob_start();
 home_head($text['page_title'] . ' – caldav.rpix.dk', $text['meta_description'], ['https://rpix.dk/', '← rpix.dk'], (string)ob_get_clean());
 ?>
 
-	<div class="facts">
-		<?php foreach ($text['key_facts'] as [$factTitle, $factDetail]): ?>
-			<div><b><?= h($factTitle) ?></b><span><?= h($factDetail) ?></span></div>
-		<?php endforeach; ?>
-	</div>
-
 	<section class="section" id="brug">
 		<h2 class="section__title"><?= h($text['uses_heading']) ?></h2>
 		<p class="section__lead"><?= h($text['uses_intro']) ?></p>
-		<div class="grid grid--4">
-			<?php foreach ($text['uses'] as [$useTag, $useTitle, $useDescription]): ?>
+		<div class="grid grid--2">
+			<?php foreach ($text['uses'] as [, $useTitle, $useDescription]): // første felt (etiket) bruges ikke længere ?>
 				<article class="card">
-					<span class="meta"><?= h($useTag) ?></span>
 					<h3><?= h($useTitle) ?></h3>
 					<p><?= h($useDescription) ?></p>
 				</article>
@@ -240,7 +229,7 @@ home_head($text['page_title'] . ' – caldav.rpix.dk', $text['meta_description']
 		<div class="grid grid--2">
 			<?php foreach ($text['apps_by_platform'] as [$platform, $apps]): ?>
 				<article class="card">
-					<span class="meta"><?= h($platform) ?></span>
+					<h3><?= h($platform) ?></h3>
 					<ul class="apps">
 						<?php foreach ($apps as $app):
 							[$appName, $appDescriptionHtml] = $app;
@@ -258,10 +247,9 @@ home_head($text['page_title'] . ' – caldav.rpix.dk', $text['meta_description']
 	<section class="section" id="davnotes">
 		<div class="feature feature--compact">
 			<div>
-				<span class="meta"><?= h($text['davnotes_tag']) ?></span>
 				<h2><?= h($text['davnotes_heading']) ?></h2>
 				<p class="lead"><?= h($text['davnotes_teaser']) ?></p>
-				<?= home_badges('<a class="btn" href="davnotes.php">' . h($text['davnotes_read_more']) . ' <span aria-hidden="true">&rarr;</span></a>') ?>
+				<?= home_badges('<a class="btn" href="davnotes.php">' . h($text['davnotes_read_more']) . '</a>') ?>
 			</div>
 		</div>
 	</section>
@@ -272,7 +260,7 @@ home_head($text['page_title'] . ' – caldav.rpix.dk', $text['meta_description']
 				<strong><?= h($text['signup_box_heading']) ?></strong>
 				<span><?= h($text['signup_box_text']) ?></span>
 			</div>
-			<a class="btn" href="register.php"><?= h(home_t('signup')) ?> <span aria-hidden="true">&rarr;</span></a>
+			<a class="btn" href="register.php"><?= h(home_t('signup')) ?></a>
 		</div>
 	</section>
 

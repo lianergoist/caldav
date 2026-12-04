@@ -97,10 +97,6 @@ code { font-size: .92em; padding: .1em .35em; background: var(--surface-2); bord
 .section__lead { margin: -.5rem 0 1.5rem; max-width: 46rem; color: var(--muted); }
 .meta { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--sand); }
 
-.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-top: 1.5rem; }
-.facts div { padding: .9rem .75rem; text-align: center; background: var(--sand-soft); border-radius: var(--radius-sm); }
-.facts b { display: block; font-family: var(--font-serif); font-size: 1.45rem; line-height: 1.2; }
-.facts span { font-size: .82rem; color: var(--muted); }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.1rem; }
 .card {
@@ -116,7 +112,7 @@ code { font-size: .92em; padding: .1em .35em; background: var(--surface-2); bord
 .apps li:first-child { border-top: 0; padding-top: .2rem; }
 .apps b { display: block; }
 .apps span { display: block; font-size: .92rem; color: var(--muted); }
-.apps em { font-style: normal; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+.apps em { font-style: normal; font-size: .8rem; font-weight: 600;
 	padding: .05em .5em; margin-left: .35em; color: var(--accent); background: var(--accent-soft); border-radius: 999px; vertical-align: .1em; }
 .note { margin-top: 1rem; font-size: .92rem; color: var(--muted); }
 
@@ -171,7 +167,6 @@ code { font-size: .92em; padding: .1em .35em; background: var(--surface-2); bord
 @media (max-width: 760px) {
 	.feature { grid-template-columns: 1fr; gap: 1.25rem; }
 	.feature figure { max-width: 24rem; margin: 0 auto; }
-	.facts { grid-template-columns: repeat(2, 1fr); }
 	.conn { grid-template-columns: 1fr; gap: 0; }
 	.conn dd { margin-bottom: .5rem; }
 }

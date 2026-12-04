@@ -25,12 +25,10 @@ $textsByLanguage = [
     'back_link'    => '← caldav.rpix.dk',
     'intro'    => 'De fleste af os har kalenderen liggende på en server, så den er den samme på mobil, tablet og computer. DavNotes og WebNotes gør det samme for dine noter.',
 
-    'app_tag' => 'Android',
     'app_heading'    => 'DavNotes – noter, der følger med dig',
     'app_body_html' => '<p>DavNotes er en gratis app til Android, der gemmer dine noter på serveren, så de er de samme på alle dine enheder. Den virker også uden net og synkroniserer, når forbindelsen er tilbage. Du finder den på <a href="' . $googlePlayUrlHtml . '">Google Play</a> og <a href="' . $fdroidUrlHtml . '">F-Droid</a>.</p>'
                 . '<p>Appen virker med alle CalDAV-servere, der kan gemme noter (VJOURNAL) – også din egen, hvis du har en.</p>',
 
-    'webnotes_tag' => 'Browser',
     'webnotes_heading'    => 'WebNotes – dine noter i browseren',
     'webnotes_body_html' => '<p>Når du har en konto på ' . $hostHtml . ', kan du også læse og skrive dine noter på <a href="' . $notesUrlHtml . '">' . $hostHtml . '/notes</a>, på computeren eller på en telefon, hvor appen ikke er installeret.</p>'
                 . '<p>Browseren spørger om brugernavn og adgangskode – brug samme e-mail og adgangskode som til serveren. Har du ikke en note-samling endnu, tilbyder WebNotes at oprette den første.</p>',
@@ -65,13 +63,11 @@ $textsByLanguage = [
     'back_link'    => '← caldav.rpix.dk',
     'intro'    => 'Most of us keep our calendar on a server, so it is the same on phone, tablet and computer. DavNotes and WebNotes do the same for your notes.',
 
-    'app_tag' => 'Android',
     'app_heading'    => 'DavNotes – notes that follow you',
     'app_body_html' => '<p>Not many notes apps can store notes on your own server. Luckily, I have made one that can.</p>'
                 . '<p>DavNotes is a free Android app that stores your notes on the server, so they are the same on all your devices. It also works offline and syncs when the connection is back. Get it on <a href="' . $googlePlayUrlHtml . '">Google Play</a> or <a href="' . $fdroidUrlHtml . '">F-Droid</a>.</p>'
                 . '<p>The app works with any CalDAV server that can store notes (VJOURNAL) – including your own, if you have one.</p>',
 
-    'webnotes_tag' => 'Browser',
     'webnotes_heading'    => 'WebNotes – your notes in the browser',
     'webnotes_body_html' => '<p>With an account here, you can also read and write your notes at <a href="' . $notesUrlHtml . '">' . $hostHtml . '/notes</a>, on your computer or on a phone without the app.</p>'
                 . '<p>The browser asks for a username and password – use the same email and password as for the server. If you do not have a note collection yet, WebNotes offers to create the first one.</p>',
@@ -113,7 +109,6 @@ home_head($text['page_title'] . ' – caldav.rpix.dk', $text['meta_description']
 	<section class="section" id="app">
 		<div class="feature feature--compact">
 			<div class="prose">
-				<span class="meta"><?= h($text['app_tag']) ?></span>
 				<h2><?= h($text['app_heading']) ?></h2>
 				<?= $text['app_body_html'] ?>
 				<?= home_badges() ?>
@@ -124,11 +119,10 @@ home_head($text['page_title'] . ' – caldav.rpix.dk', $text['meta_description']
 	<section class="section" id="notes">
 		<div class="feature">
 			<div class="prose">
-				<span class="meta"><?= h($text['webnotes_tag']) ?></span>
 				<h2><?= h($text['webnotes_heading']) ?></h2>
 				<?= $text['webnotes_body_html'] ?>
 				<div class="actions">
-					<a class="btn" href="<?= $notesUrlHtml ?>"><?= h(home_t('notes_button')) ?> <span aria-hidden="true">&rarr;</span></a>
+					<a class="btn" href="<?= $notesUrlHtml ?>"><?= h(home_t('notes_button')) ?></a>
 				</div>
 			</div>
 			<figure>
@@ -155,7 +149,7 @@ home_head($text['page_title'] . ' – caldav.rpix.dk', $text['meta_description']
 			<?php endforeach; ?>
 		</ol>
 <!--
-		<p class="note"><a href="https://rpix.dk/projekter/davnotes/"><?= h($text['about_davnotes_link']) ?> &rarr;</a></p>
+		<p class="note"><a href="https://rpix.dk/projekter/davnotes/"><?= h($text['about_davnotes_link']) ?></a></p>
 -->
 
 		<div class="cta">
@@ -163,7 +157,7 @@ home_head($text['page_title'] . ' – caldav.rpix.dk', $text['meta_description']
 				<strong><?= h($text['signup_box_heading']) ?></strong>
 				<span><?= h($text['signup_box_text']) ?></span>
 			</div>
-			<a class="btn" href="register.php"><?= h(home_t('signup')) ?> <span aria-hidden="true">&rarr;</span></a>
+			<a class="btn" href="register.php"><?= h(home_t('signup')) ?></a>
 		</div>
 	</section>
 
