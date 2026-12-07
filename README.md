@@ -214,14 +214,14 @@ nothing. Activity is updated every night by `bin/inactive.php`.
 ## Radicale in a virtualenv, and upgrading
 
 Ubuntu's Radicale package lags behind and lives in universe, where security fixes are not guaranteed.
-So Radicale runs from a virtualenv with a pinned version, e.g. `/opt/radicale-3.9.0`, and `/opt/radicale`
+So Radicale runs from a virtualenv with a pinned version, e.g. `/opt/radicale-3.9.3`, and `/opt/radicale`
 is a symlink to the version in use. The systemd service (`/etc/systemd/system/radicale.service`) has
 `ExecStart=/opt/radicale/bin/python -m radicale`.
 
 ```
-python3 -m venv /opt/radicale-3.9.0
-/opt/radicale-3.9.0/bin/pip install "radicale[bcrypt]==3.9.0"
-ln -sfn radicale-3.9.0 /opt/radicale
+python3 -m venv /opt/radicale-3.9.3
+/opt/radicale-3.9.3/bin/pip install "radicale[bcrypt]==3.9.3"
+ln -sfn radicale-3.9.3 /opt/radicale
 ```
 
 `bin/radicale-check.php` checks every week whether there is a new version on PyPI, and runs
@@ -246,9 +246,12 @@ can change config or behaviour. Cron, e.g. `/etc/cron.d/caldav-radicale-check`:
    (`--auth-htpasswd-filename`), and try logging in, creating a collection and deleting a user.
    Delete the copy afterwards, as it contains users' data.
 4. `systemctl stop radicale`, make a backup
-   (`tar -czpf /root/radicale-backup-<date>.tar.gz /var/lib/radicale /etc/radicale /etc/systemd/system/radicale.service`),
+   (`(umask 077; tar -czpf /root/radicale-backup-<date>.tar.gz /var/lib/radicale /etc/radicale /etc/systemd/system/radicale.service)`,
+   so only root can read it, as it contains users' data and htpasswd),
    switch the symlink with `ln -sfn radicale-X.Y.Z /opt/radicale`, and `systemctl start radicale`.
-5. Check `journalctl -u radicale` for errors and for `Successful login` from real users.
+5. Check `journalctl -u radicale` for errors and for `Successful login` from real users. From 3.9.3 Radicale
+   warns at startup that the built-in server is only for local testing. It can be ignored here, because
+   Radicale only listens on 127.0.0.1 behind Apache.
 6. Undo: `ln -sfn radicale-<old version> /opt/radicale` and `systemctl restart radicale`. If data has been
    damaged, unpack the backup as well. The old folder can be deleted once the new one has run for a while.
 

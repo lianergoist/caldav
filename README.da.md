@@ -213,14 +213,14 @@ ikke noget. Aktiviteten opdateres hver nat af `bin/inactive.php`.
 ## Radicale i et virtualenv, og opgradering
 
 Ubuntus pakke med Radicale halter efter og ligger i universe, hvor sikkerhedsrettelser ikke er garanteret.
-Derfor kører Radicale fra et virtualenv med en fast version, f.eks. `/opt/radicale-3.9.0`, og
+Derfor kører Radicale fra et virtualenv med en fast version, f.eks. `/opt/radicale-3.9.3`, og
 `/opt/radicale` er et symlink til den version, der er i brug. Systemd-tjenesten
 (`/etc/systemd/system/radicale.service`) har `ExecStart=/opt/radicale/bin/python -m radicale`.
 
 ```
-python3 -m venv /opt/radicale-3.9.0
-/opt/radicale-3.9.0/bin/pip install "radicale[bcrypt]==3.9.0"
-ln -sfn radicale-3.9.0 /opt/radicale
+python3 -m venv /opt/radicale-3.9.3
+/opt/radicale-3.9.3/bin/pip install "radicale[bcrypt]==3.9.3"
+ln -sfn radicale-3.9.3 /opt/radicale
 ```
 
 `bin/radicale-check.php` tjekker hver uge, om der er en ny version på PyPI, og kører
@@ -245,9 +245,12 @@ Den sender en mail til `contact_email`, men opgraderer ikke selv, for selv små 
    (`--auth-htpasswd-filename`), og prøv login, oprettelse af en samling og sletning af en bruger.
    Slet kopien bagefter, for den indeholder brugernes data.
 4. `systemctl stop radicale`, tag en backup
-   (`tar -czpf /root/radicale-backup-<dato>.tar.gz /var/lib/radicale /etc/radicale /etc/systemd/system/radicale.service`),
+   (`(umask 077; tar -czpf /root/radicale-backup-<dato>.tar.gz /var/lib/radicale /etc/radicale /etc/systemd/system/radicale.service)`,
+   så kun root kan læse den, for den indeholder brugernes data og htpasswd),
    skift symlinket med `ln -sfn radicale-X.Y.Z /opt/radicale`, og `systemctl start radicale`.
-5. Tjek `journalctl -u radicale` for fejl og for `Successful login` fra rigtige brugere.
+5. Tjek `journalctl -u radicale` for fejl og for `Successful login` fra rigtige brugere. Fra 3.9.3 advarer
+   Radicale ved opstart om, at den indbyggede server kun er til lokal test. Den kan ignoreres her, fordi
+   Radicale kun lytter på 127.0.0.1 bag Apache.
 6. Fortryd: `ln -sfn radicale-<gammel version> /opt/radicale` og `systemctl restart radicale`. Er data
    blevet ødelagt, så pak også backuppen ud. Den gamle mappe kan slettes, når den nye har kørt et stykke tid.
 
